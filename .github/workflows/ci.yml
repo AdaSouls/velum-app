@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            server/package-lock.json
+      - name: Install app dependencies
+        run: npm ci
+      - name: Test
+        run: npm test -- --watchAll=false
+        env:
+          CI: "true"
+      - name: Build
+        run: npm run build
+        env:
+          # CRA turns warnings into errors when CI=true; the build only has to succeed.
+          CI: "false"
+      - name: Install server dependencies
+        run: npm ci
+        working-directory: server
+      - name: Check server entry point
+        run: node --check index.js
+        working-directory: server
