@@ -9,10 +9,19 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 0
+    # The Midnight SDK is synced by hand with the deployed contract and its
+    # proving keys (see CLAUDE.md), so Dependabot never bumps it, not even to
+    # fix a vulnerable transitive dependency.
+    ignore:
+      - dependency-name: "@midnight-ntwrk/*"
+      - dependency-name: "@midnightntwrk/*"
     groups:
       security:
         applies-to: security-updates
         patterns: ["*"]
+        exclude-patterns:
+          - "@midnight-ntwrk/*"
+          - "@midnightntwrk/*"
   - package-ecosystem: npm
     directory: "/server"
     schedule:
