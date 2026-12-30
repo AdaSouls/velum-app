@@ -15,6 +15,10 @@ updates:
     ignore:
       - dependency-name: "@midnight-ntwrk/*"
       - dependency-name: "@midnightntwrk/*"
+      # Only the Midnight SDK depends on @effect/platform, so fixing it makes
+      # Dependabot bump the SDK as an "ancestor dependency" (4.1.1 -> 5.0.1 in
+      # #52, which breaks the build). Held back together with the SDK.
+      - dependency-name: "@effect/platform"
     groups:
       security:
         applies-to: security-updates
@@ -22,6 +26,7 @@ updates:
         exclude-patterns:
           - "@midnight-ntwrk/*"
           - "@midnightntwrk/*"
+          - "@effect/platform"
   - package-ecosystem: npm
     directory: "/server"
     schedule:
